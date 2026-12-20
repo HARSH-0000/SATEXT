@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+backend/.env
+*.env.local
+
+# Dependencies & build output
+node_modules/
+dist/
+backend/.venv/
+__pycache__/
+*.pyc
+# Local caches & unrelated exports
+.vite/
+tsconfig.tsbuildinfo
+ChatGPT-TEXTILE-*.pdf

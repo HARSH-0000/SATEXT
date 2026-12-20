@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   4 Live Switchable Themes — Pure CSS Custom Properties
+   ============================================================================ */
+
+/* 1. OBSIDIAN MOLTEN — Dark carbon luxury machinery + molten silk amber */
+:root,
+[data-theme='obsidian'] {
+  --bg: #07080b;
+  --bg-alt: #0d0f14;
+  --panel: #13161e;
+  --panel-hover: #1a1e28;
+  --fg: #f4f5f7;
+  --fg-muted: #9da4b3;
+  --fg-subtle: #666f82;
+  --accent: #ff5e1a;
+  --accent-2: #e9b86c;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(255, 94, 26, 0.14);
+  --line: rgba(244, 245, 247, 0.1);
+  --line-strong: rgba(244, 245, 247, 0.24);
+  --live: #34d399;
+  --live-soft: rgba(52, 211, 153, 0.12);
+  --live-border: rgba(52, 211, 153, 0.38);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --accent-border: rgba(255, 94, 26, 0.52);
+  --canvas-warp: rgba(255, 94, 26, 0.42);
+  --canvas-weft: rgba(233, 184, 108, 0.28);
+  --glass: rgba(13, 15, 20, 0.72);
+  --hero-scrim: linear-gradient(180deg, rgba(7, 8, 11, 0.72) 0%, rgba(7, 8, 11, 0.46) 45%, #07080b 100%);
+  --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* 2. ARCTIC COBALT — Razor-sharp hi-tech Swiss white + electric cobalt */
+[data-theme='cobalt'] {
+  --bg: #f3f6fb;
+  --bg-alt: #ffffff;
+  --panel: #ffffff;
+  --panel-hover: #eef3fb;
+  --fg: #09101f;
+  --fg-muted: #46536b;
+  --fg-subtle: #707f99;
+  --accent: #1d4ed8;
+  --accent-2: #0ea5e9;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --line: rgba(9, 16, 31, 0.1);
+  --line-strong: rgba(9, 16, 31, 0.24);
+  --live: #059669;
+  --live-soft: rgba(5, 150, 105, 0.1);
+  --live-border: rgba(5, 150, 105, 0.35);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --accent-border: rgba(29, 78, 216, 0.48);
+  --canvas-warp: rgba(29, 78, 216, 0.34);
+  --canvas-weft: rgba(14, 165, 233, 0.28);
+  --glass: rgba(255, 255, 255, 0.78);
+  --hero-scrim: linear-gradient(180deg, rgba(243, 246, 251, 0.86) 0%, rgba(243, 246, 251, 0.56) 46%, #f3f6fb 100%);
+  --card-shadow: 0 22px 50px -26px rgba(9, 16, 31, 0.16);
+}
+
+/* 3. EMERALD TITANIUM — Deep forest obsidian + signal emerald & champagne */
+[data-theme='emerald'] {
+  --bg: #050d0b;
+  --bg-alt: #0a1714;
+  --panel: #0f201b;
+  --panel-hover: #152b25;
+  --fg: #ecf7f3;
+  --fg-muted: #92b3a8;
+  --fg-subtle: #5a7a6f;
+  --accent: #10b981;
+  --accent-2: #d8c79e;
+  --accent-contrast: #03150e;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --line: rgba(236, 247, 243, 0.1);
+  --line-strong: rgba(236, 247, 243, 0.24);
+  --live: #34d399;
+  --live-soft: rgba(52, 211, 153, 0.12);
+  --live-border: rgba(52, 211, 153, 0.38);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.52);
+  --canvas-warp: rgba(16, 185, 129, 0.38);
+  --canvas-weft: rgba(216, 199, 158, 0.26);
+  --glass: rgba(10, 23, 20, 0.74);
+  --hero-scrim: linear-gradient(180deg, rgba(5, 13, 11, 0.74) 0%, rgba(5, 13, 11, 0.45) 46%, #050d0b 100%);
+  --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* 4. RAW CHROME ACID — Japanese techwear graphite + acid volt lime */
+[data-theme='acid'] {
+  --bg: #0e0f11;
+  --bg-alt: #16181c;
+  --panel: #1c1f24;
+  --panel-hover: #252930;
+  --fg: #fafafa;
+  --fg-muted: #a1a6b0;
+  --fg-subtle: #69707d;
+  --accent: #c8f31d;
+  --accent-2: #e5e7eb;
+  --accent-contrast: #0b0c0e;
+  --accent-soft: rgba(200, 243, 29, 0.14);
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --live: #c8f31d;
+  --live-soft: rgba(200, 243, 29, 0.12);
+  --live-border: rgba(200, 243, 29, 0.4);
+  --warn: #fb923c;
+  --warn-soft: rgba(251, 146, 60, 0.14);
+  --accent-border: rgba(200, 243, 29, 0.52);
+  --canvas-warp: rgba(200, 243, 29, 0.34);
+  --canvas-weft: rgba(255, 255, 255, 0.18);
+  --glass: rgba(22, 24, 28, 0.78);
+  --hero-scrim: linear-gradient(180deg, rgba(14, 15, 17, 0.75) 0%, rgba(14, 15, 17, 0.45) 45%, #0e0f11 100%);
+  --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Outfit', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+}
+
+.glass-surface {
+  background-color: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-scrim {
+  background: var(--hero-scrim);
+}
+
+.theme-shadow {
+  box-shadow: var(--card-shadow);
+}
+
+/* Kinetic Infinite Ticker */
+@keyframes marqueeFlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-kinetic-ticker {
+  display: flex;
+  width: max-content;
+  animation: marqueeFlow 28s linear infinite;
+}
+
+.animate-kinetic-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Rotating stamp animation */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 18s linear infinite;
+}
+
+/* Gradient sheen border glow */
+.accent-glow {
+  box-shadow: 0 0 0 1px var(--accent), 0 12px 36px -14px var(--accent);
+}
+
+/* Subtle diagonal woven hatch background */
+.weave-hatch {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 16px,
+      var(--line) 16px,
+      var(--line) 17px
+    );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

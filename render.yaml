@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: satvik-textile
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_MAX_OUTPUT_TOKENS
+        value: "260"
+      - key: GEMINI_TEMPERATURE
+        value: "0.1"
+      - key: STRICT_LLM_SELF_CHECK
+        value: "false"

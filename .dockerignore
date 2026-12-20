@@ -1,0 +1,22 @@
+# Secrets & local environments
+.env
+backend/.env
+*.env.local
+
+# Dependencies & caches
+node_modules/
+dist/
+.vite/
+.git/
+.gitignore
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Docs & unrelated local research export
+ChatGPT-TEXTILE-*.pdf
+README.md
+DEPLOYMENT.md
+backend/test_smoke.py
+backend/export_temp_kb.mjs

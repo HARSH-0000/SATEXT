@@ -1,0 +1,33 @@
+# Strict Low-Latency Colang 1.0 Guardrail Flows for Satvik Textile
+#
+# Execution path per request inside NeMo Guardrails LLMRails:
+#   1. Input rail  (`satvik input guard`)   -> deterministic jailbreak/safety/off-topic (<2ms)
+#                                           -> greeting fast-path (<1ms)
+#                                           -> hybrid BM25 + TF-IDF RAG retrieval + relevance gate (<3ms)
+#   2. Bot reply   (`generate_bot_message`) -> single async Gemini 2.5 Flash call (thinking_budget=0)
+#   3. Output rail (`satvik output guard`)  -> prompt-leak, key-leak, ungrounded contact & optional LLM self-check (<1ms)
+
+define bot inform message
+  "$text"
+
+define flow satvik input guard
+  $check = execute check_input_policy(query=$user_message)
+  if $check["action"] == "block"
+    $text = $check["message"]
+    bot inform message
+    stop
+  if $check["action"] == "greet"
+    $text = $check["message"]
+    bot inform message
+    stop
+
+  $ret = execute retrieve_satvik_context(query=$user_message)
+  if not $ret["has_context"]
+    $text = $ret["fallback_message"]
+    bot inform message
+    stop
+
+define flow satvik output guard
+  $out = execute check_output_policy(query=$user_message, answer=$bot_message)
+  if not $out["allowed"]
+    $bot_message = $out["safe_message"]

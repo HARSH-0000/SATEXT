@@ -1,0 +1,15 @@
+colang_version: "1.0"
+
+# Low-latency NVIDIA NeMo Guardrails configuration for Satvik Textile.
+# Real Colang 1.0 input/output rails execute deterministically in <2ms with zero
+# wasted LLM round-trips, followed by ONE single async Gemini 3.5 Flash-Lite call
+# via our custom registered `generate_bot_message` action.
+models: []
+
+rails:
+  input:
+    flows:
+      - satvik input guard
+  output:
+    flows:
+      - satvik output guard
